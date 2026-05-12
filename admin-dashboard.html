@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+
+    <!-- Bootstrap + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .navbar {
+            background: #020617;
+        }
+
+        h2 {
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        .card-custom {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            padding: 20px;
+            box-shadow: 0 0 25px rgba(56,189,248,0.1);
+        }
+
+        table {
+            color: white;
+        }
+
+        thead {
+            background: rgba(255,255,255,0.08);
+        }
+
+        tbody tr {
+            background: rgba(255,255,255,0.03);
+            transition: 0.3s;
+        }
+
+        tbody tr:hover {
+            background: rgba(56,189,248,0.15);
+            transform: scale(1.01);
+        }
+
+        td, th {
+            padding: 12px;
+        }
+
+        .badge {
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 12px;
+        }
+
+        .progress {
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #38bdf8, #22c55e);
+        }
+
+        .form-control, .form-select {
+            background: #020617;
+            border: none;
+            color: white;
+        }
+
+        .btn-add {
+            background: #22c55e;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .btn-add:hover {
+            background: #16a34a;
+        }
+
+        .nav-btn {
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔥 UPDATED NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+
+        <!-- LEFT -->
+        <a class="navbar-brand fw-bold" href="/">
+            🎓 Smart Campus Admin
+        </a>
+
+        <!-- RIGHT -->
+        <div class="ms-auto d-flex gap-2">
+
+            <!-- 🏠 HOME -->
+            <a href="/" class="btn btn-outline-light btn-sm nav-btn">
+                <i class="bi bi-house"></i> Home
+            </a>
+
+            <!-- 📅 EVENTS -->
+            <a href="/browse-events" class="btn btn-outline-info btn-sm nav-btn">
+                Events
+            </a>
+
+            <!-- 🔓 LOGOUT -->
+            <form th:action="@{/logout}" method="post">
+                <button class="btn btn-light btn-sm nav-btn">
+                    Logout
+                </button>
+            </form>
+
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">📊 Admin Dashboard</h2>
+
+    <div class="row g-4">
+
+        <!-- EVENTS TABLE -->
+        <div class="col-md-8">
+            <div class="card-custom">
+
+                <h4 class="mb-3">📅 Manage Events</h4>
+
+                <table class="table table-borderless text-center">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Date</th>
+                        <th>Dept</th>
+                        <th>Type</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="event : ${events}">
+                        <td th:text="${event.eventId}"></td>
+
+                        <td class="fw-bold text-info"
+                            th:text="${event.eventName}"></td>
+
+                        <td th:text="${event.eventDate}"></td>
+
+                        <td>
+                            <span class="badge bg-info text-dark"
+                                  th:text="${event.eventDepartment}"></span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-secondary"
+                                  th:text="${event.eventType}"></span>
+                        </td>
+
+                        <td>
+                            <a th:href="@{/admin/edit-event/{id}(id=${event.eventId})}"
+                               class="btn btn-warning btn-sm me-1">✏️</a>
+
+                            <a th:href="@{/admin/delete-event/{id}(id=${event.eventId})}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Delete this event?')">🗑️</a>
+                        </td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(events)}">
+                        <td colspan="6" class="text-muted">No events found</td>
+                    </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="col-md-4">
+
+            <!-- STATS -->
+            <div class="card-custom mb-4">
+                <h4 class="mb-3">📈 Event Popularity</h4>
+
+                <div th:each="stat : ${stats}" class="mb-3">
+
+                    <div class="d-flex justify-content-between">
+                        <span th:text="${stat[0]}"></span>
+                        <span class="badge bg-primary"
+                              th:text="${stat[1]}"></span>
+                    </div>
+
+                    <div class="progress mt-1">
+                        <div class="progress-bar"
+                             th:style="'width:' + (${stat[1]} * 20) + '%'">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div th:if="${#lists.isEmpty(stats)}"
+                     class="text-center text-muted">
+                    No registrations yet
+                </div>
+            </div>
+
+            <!-- ADD EVENT -->
+            <div class="card-custom">
+                <h4 class="mb-3">➕ Add Event</h4>
+
+                <form th:action="@{/admin/add-event}" th:object="${newEvent}" method="post">
+
+                    <input class="form-control mb-2" placeholder="Event Name"
+                           th:field="*{eventName}" required>
+
+                    <input type="date" class="form-control mb-2"
+                           th:field="*{eventDate}" required>
+
+                    <div class="row g-2 mb-2">
+                        <div class="col">
+                            <input type="time" class="form-control"
+                                   th:field="*{startTime}" required>
+                        </div>
+                        <div class="col">
+                            <input type="time" class="form-control"
+                                   th:field="*{endTime}" required>
+                        </div>
+                    </div>
+
+                    <input class="form-control mb-2" placeholder="Location"
+                           th:field="*{locationOfEvent}" required>
+
+                    <select class="form-select mb-2"
+                            th:field="*{eventDepartment}">
+                        <option value="ME">Mechanical</option>
+                        <option value="ECE">ECE</option>
+                        <option value="CIVIL">Civil</option>
+                        <option value="CSE">CSE</option>
+                    </select>
+
+                    <input class="form-control mb-3"
+                           placeholder="Type"
+                           th:field="*{eventType}" required>
+
+                    <button class="btn btn-add w-100">
+                        ➕ Create Event
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

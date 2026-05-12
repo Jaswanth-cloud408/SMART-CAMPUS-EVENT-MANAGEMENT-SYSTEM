@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>OTP Verification</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+        }
+
+        .otp-box {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 0 30px rgba(56,189,248,0.2);
+        }
+
+        h3 {
+            color: #38bdf8;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            background: #020617;
+            border: none;
+            color: white;
+            text-align: center;
+            font-size: 18px;
+            letter-spacing: 5px;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 2px rgba(56,189,248,0.5);
+        }
+
+        .btn-verify {
+            background: #22c55e;
+            border: none;
+            border-radius: 25px;
+            width: 100%;
+            padding: 10px;
+            font-weight: bold;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .btn-verify:hover {
+            background: #16a34a;
+        }
+
+        .error {
+            color: #f87171;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .info {
+            text-align: center;
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="otp-box">
+
+    <h3>🔐 OTP Verification</h3>
+
+    <p class="info">
+        Enter the OTP sent (check console 👀)
+    </p>
+
+    <form action="/verify-otp" method="post">
+
+        <!-- 🔥 VERY IMPORTANT -->
+        <input type="hidden" name="tempName" th:value="${registration.tempName}">
+        <input type="hidden" name="eventId" th:value="${registration.event.eventId}">
+
+        <!-- OTP INPUT -->
+        <input type="text" name="otp" class="form-control" placeholder="----" required>
+
+        <!-- BUTTON -->
+        <button type="submit" class="btn btn-verify">
+            Verify OTP
+        </button>
+
+    </form>
+
+    <!-- ERROR MESSAGE -->
+    <div class="error" th:text="${error}"></div>
+
+</div>
+
+</body>
+</html>

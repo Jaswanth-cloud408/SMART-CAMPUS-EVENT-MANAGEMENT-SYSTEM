@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Event</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #020617;
+        }
+
+        /* Card */
+        .edit-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 30px rgba(56,189,248,0.15);
+        }
+
+        h3 {
+            color: #38bdf8;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* Inputs */
+        .form-control, .form-select {
+            background: #020617;
+            border: none;
+            color: white;
+        }
+
+        .form-control::placeholder {
+            color: #94a3b8;
+        }
+
+        label {
+            color: #cbd5f5;
+            font-size: 14px;
+        }
+
+        /* Button */
+        .btn-update {
+            background: #38bdf8;
+            border: none;
+            border-radius: 25px;
+            padding: 10px;
+            font-weight: bold;
+            color: black;
+            transition: 0.3s;
+        }
+
+        .btn-update:hover {
+            background: #0ea5e9;
+            transform: scale(1.05);
+        }
+
+        .btn-cancel {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        .btn-cancel:hover {
+            color: white;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">🎓 Smart Campus</a>
+        <div>
+            <a class="nav-link d-inline text-white" href="/">Home</a>
+            <a class="nav-link d-inline text-white" href="/browse-events">Events</a>
+            <a class="nav-link d-inline text-info" href="/admin/dashboard">Admin</a>
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<div class="container mt-5" style="max-width:600px;">
+
+    <div class="edit-card">
+
+        <h3 class="mb-4">✏️ Edit Event</h3>
+
+        <form th:action="@{/admin/update-event}" method="post" th:object="${event}">
+
+            <!-- ID -->
+            <input type="hidden" th:field="*{eventId}" />
+
+            <!-- NAME -->
+            <div class="mb-3">
+                <label>Event Name</label>
+                <input class="form-control" th:field="*{eventName}" required>
+            </div>
+
+            <!-- DATE -->
+            <div class="mb-3">
+                <label>Date</label>
+                <input type="date" class="form-control" th:field="*{eventDate}" required>
+            </div>
+
+            <!-- TIME -->
+            <div class="row g-2 mb-3">
+                <div class="col">
+                    <label>Start Time</label>
+                    <input type="time" class="form-control" th:field="*{startTime}" required>
+                </div>
+                <div class="col">
+                    <label>End Time</label>
+                    <input type="time" class="form-control" th:field="*{endTime}" required>
+                </div>
+            </div>
+
+            <!-- LOCATION -->
+            <div class="mb-3">
+                <label>Location</label>
+                <input class="form-control" th:field="*{locationOfEvent}" required>
+            </div>
+
+            <!-- DEPARTMENT -->
+            <div class="mb-3">
+                <label>Department</label>
+                <select class="form-select" th:field="*{eventDepartment}">
+                    <option value="ME">Mechanical</option>
+                    <option value="ECE">ECE</option>
+                    <option value="CIVIL">Civil</option>
+                    <option value="CSE">CSE</option>
+                </select>
+            </div>
+
+            <!-- TYPE -->
+            <div class="mb-4">
+                <label>Type</label>
+                <input class="form-control" th:field="*{eventType}" required>
+            </div>
+
+            <!-- BUTTON -->
+            <button class="btn btn-update w-100 mb-2">
+                Update Event
+            </button>
+
+            <!-- CANCEL -->
+            <div class="text-center">
+                <a href="/admin/dashboard" class="btn-cancel">Cancel</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

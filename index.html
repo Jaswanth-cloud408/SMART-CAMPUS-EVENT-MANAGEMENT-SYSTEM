@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Campus</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            position: fixed;
+            background: #020617;
+            padding: 20px;
+        }
+
+        .sidebar h3 {
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #94a3b8;
+            text-decoration: none;
+            margin: 15px 0;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            color: #38bdf8;
+            transform: translateX(5px);
+        }
+
+        /* Main */
+        .main {
+            margin-left: 240px;
+            padding: 40px;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #1e293b, #020617);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(56,189,248,0.2);
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        .hero button {
+            background: #38bdf8;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            color: black;
+            font-weight: bold;
+        }
+
+        /* Cards */
+        .card-custom {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 20px rgba(56,189,248,0.3);
+        }
+
+        /* Stats */
+        .stats-box h1 {
+            font-size: 42px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3>🎓 Campus</h3>
+    <a href="/">Home</a>
+    <a href="/browse-events">Explore Events</a>
+    <a href="/admin/dashboard">Admin</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <!-- HERO -->
+    <div class="hero mb-5">
+        <h1>🚀 Discover Campus Life</h1>
+        <p class="text-muted">Join events, gain skills, and connect with your university community.</p>
+        <a href="/browse-events">
+            <button>Explore Now</button>
+        </a>
+    </div>
+
+    <!-- 🔥 STATS SECTION -->
+    <div class="row g-4 mb-5 stats-box">
+
+        <div class="col-md-6">
+            <div class="card-custom text-center">
+                <h4>📅 Total Events</h4>
+                <h1 class="text-info" th:text="${totalEvents}">0</h1>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card-custom text-center">
+                <h4>👥 Participants</h4>
+                <h1 class="text-success" th:text="${totalRegistrations}">0</h1>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FEATURES -->
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card-custom text-center">
+                <h3>🛠 Workshops</h3>
+                <p class="text-muted">Hands-on learning with experts.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-custom text-center">
+                <h3>🎤 Seminars</h3>
+                <p class="text-muted">Learn from industry leaders.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-custom text-center">
+                <h3>🎵 Cultural</h3>
+                <p class="text-muted">Showcase your talent and creativity.</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

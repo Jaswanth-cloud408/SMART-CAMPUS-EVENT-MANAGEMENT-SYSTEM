@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Explore Events</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .navbar {
+            background: #020617;
+        }
+
+        h2 {
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .section-title {
+            margin-top: 40px;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .filter-box {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+        }
+
+        .form-control, .form-select {
+            background: #020617;
+            border: none;
+            color: white;
+        }
+
+        .btn-search {
+            background: #38bdf8;
+            border-radius: 30px;
+            border: none;
+            color: black;
+            font-weight: bold;
+        }
+
+        .event-card {
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 25px rgba(56,189,248,0.3);
+        }
+
+        .event-card h4 {
+            color: #38bdf8;
+        }
+
+        .event-card p {
+            color: #cbd5f5;
+        }
+
+        .badge {
+            margin-right: 5px;
+        }
+
+        .register-btn {
+            background: #22c55e;
+            border-radius: 25px;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            color: white;
+        }
+
+        .disabled-btn {
+            background: gray;
+            cursor: not-allowed;
+        }
+
+        #chatlog p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">🎓 Smart Campus</a>
+        <div>
+            <a class="nav-link d-inline text-white" href="/">Home</a>
+            <a class="nav-link d-inline text-info" href="/browse-events">Events</a>
+            <a class="nav-link d-inline text-white" href="/admin/dashboard">Admin</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+
+    <h2>🚀 Explore Events</h2>
+
+    <!-- FILTER -->
+    <div class="filter-box">
+        <form action="/browse-events" method="get" class="row g-3">
+
+            <div class="col-md-3">
+                <input type="date" name="date" class="form-control">
+            </div>
+
+            <div class="col-md-3">
+                <select name="department" class="form-select">
+                    <option value="">All Departments</option>
+                    <option value="ME">Mechanical</option>
+                    <option value="ECE">ECE</option>
+                    <option value="CIVIL">Civil</option>
+                    <option value="CSE">CSE</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <input type="text" name="type" class="form-control" placeholder="Type...">
+            </div>
+
+            <div class="col-md-3">
+                <button class="btn btn-search w-100">Search</button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- UPCOMING EVENTS -->
+    <h4 class="section-title text-success">🟢 Upcoming Events</h4>
+
+    <div class="row g-4">
+        <div class="col-md-4" th:each="event : ${upcomingEvents}">
+            <div class="event-card">
+
+                <h4 th:text="${event.eventName}"></h4>
+
+                <p>📅 <span th:text="${event.eventDate}"></span></p>
+
+                <p>⏰ 
+                    <span th:text="${event.startTime}"></span> -
+                    <span th:text="${event.endTime}"></span>
+                </p>
+
+                <p>📍 <span th:text="${event.locationOfEvent}"></span></p>
+
+                <div class="mb-3">
+                    <span class="badge bg-info text-dark"
+                          th:text="${event.eventDepartment}"></span>
+                    <span class="badge bg-secondary"
+                          th:text="${event.eventType}"></span>
+                </div>
+
+                <!-- 🔥 NEW CAPACITY INFO -->
+                <p>
+                    🎟 Capacity: <span th:text="${event.capacity}"></span>
+                </p>
+
+                <p>
+                    👥 Registered: 
+                    <span th:text="${registrationService.getRegistrationCountByEvent(event.eventId)}"></span>
+                </p>
+
+                <p>
+                    🟢 Available: 
+                    <span th:text="${event.capacity - registrationService.getRegistrationCountByEvent(event.eventId)}"></span>
+                </p>
+
+                <!-- 🔥 SMART BUTTON -->
+                <div th:if="${registrationService.getRegistrationCountByEvent(event.eventId) < event.capacity}">
+                    <a th:href="@{/register(eventId=${event.eventId})}">
+                        <button class="register-btn">Register</button>
+                    </a>
+                </div>
+
+                <div th:if="${registrationService.getRegistrationCountByEvent(event.eventId) >= event.capacity}">
+                    <button class="register-btn disabled-btn" disabled>Event Full</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= CHATBOT ================= -->
+
+<div style="position: fixed; bottom: 20px; right: 20px;">
+    <button onclick="toggleChat()" class="btn btn-dark rounded-circle" style="width:60px;height:60px;">💬</button>
+</div>
+
+<div id="chatbox" style="display:none; position: fixed; bottom: 90px; right: 20px; width: 300px; background: white; color:black; border-radius: 10px; overflow:hidden;">
+    
+    <div style="background:#020617; color:white; padding:10px;">
+        🤖 Campus Assistant
+    </div>
+
+    <div id="chatlog" style="height:200px; overflow-y:auto; padding:10px;"></div>
+
+    <div style="padding:10px;">
+        <input type="text" id="msg" class="form-control" placeholder="Ask something...">
+        <button onclick="sendMsg()" class="btn btn-primary w-100 mt-2">Send</button>
+    </div>
+
+</div>
+
+<script>
+function toggleChat() {
+    let box = document.getElementById("chatbox");
+    box.style.display = box.style.display === "none" ? "block" : "none";
+}
+
+function sendMsg() {
+    let msg = document.getElementById("msg").value;
+    let log = document.getElementById("chatlog");
+
+    log.innerHTML += "<p><b>You:</b> " + msg + "</p>";
+
+    let reply = "";
+
+    if(msg.toLowerCase().includes("event")) {
+        reply = "You can explore events on this page.";
+    } 
+    else if(msg.toLowerCase().includes("register")) {
+        reply = "Click the Register button on any event.";
+    } 
+    else if(msg.toLowerCase().includes("full")) {
+        reply = "If event is full, registration is disabled.";
+    }
+    else {
+        reply = "Try asking about events or registration.";
+    }
+
+    log.innerHTML += "<p><b>Bot:</b> " + reply + "</p>";
+
+    document.getElementById("msg").value = "";
+}
+</script>
+
+</body>
+</html>
